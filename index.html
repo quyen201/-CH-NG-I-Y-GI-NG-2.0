@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Sách lật: Ếch ngồi đáy giếng</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/page-flip/dist/css/page-flip.css">
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #d8f3dc, #95d5b2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial;
+}
+
+.wrapper {
+    text-align: center;
+}
+
+#book {
+    margin: auto;
+}
+
+.page {
+    background: #fffdf2;
+    border: 1px solid #d8c7a3;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.cover {
+    background: #ffe066;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+p {
+    text-align: justify;
+}
+
+.controls {
+    width: 920px;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+button {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: #40916c;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1b4332;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<div id="book">
+
+    <!-- BÌA -->
+    <div class="page cover">
+        <h1>ẾCH NGỒI ĐÁY GIẾNG</h1>
+        <img src="image_bia.jpg">
+        <p style="text-align:center;">Câu chuyện dạy bé bài học về sự khiêm tốn.</p>
+    </div>
+
+    <!-- 1 -->
+    <div class="page">
+        <h2>1. Cuộc sống trong giếng</h2>
+        <img src="image_1.jpg">
+        <p>Có một chú ếch sống dưới đáy giếng...</p>
+    </div>
+
+    <!-- 2 -->
+    <div class="page">
+        <h2>2. Ếch khoe khoang</h2>
+        <img src="image_2.jpg">
+        <p>Ếch thường xuyên kêu to...</p>
+    </div>
+
+    <!-- 3 -->
+    <div class="page">
+        <h2>3. Bầu trời nhỏ bé</h2>
+        <img src="image_3.jpg">
+        <p>Ếch nhìn lên miệng giếng...</p>
+    </div>
+
+    <!-- 4 -->
+    <div class="page">
+        <h2>4. Mưa lớn</h2>
+        <img src="image_4.jpg">
+        <p>Một ngày mưa to...</p>
+    </div>
+
+    <!-- 5 -->
+    <div class="page">
+        <h2>5. Thế giới rộng lớn</h2>
+        <img src="image_5.jpg">
+        <p>Ra khỏi giếng...</p>
+    </div>
+
+    <!-- 6 -->
+    <div class="page">
+        <h2>6. Kiêu ngạo</h2>
+        <img src="image_6.jpg">
+        <p>Ếch vẫn giữ thói quen...</p>
+    </div>
+
+    <!-- 7 -->
+    <div class="page">
+        <h2>7. Gặp nguy hiểm</h2>
+        <img src="image_7.jpg">
+        <p>Ếch bị giẫm phải...</p>
+    </div>
+
+    <!-- 8 -->
+    <div class="page">
+        <h2>8. Bài học</h2>
+        <img src="image_8.jpg">
+        <p>Không nên kiêu ngạo...</p>
+    </div>
+
+</div>
+
+<div class="controls">
+    <button onclick="prev()">⬅</button>
+    <button onclick="play()">🔊</button>
+    <button onclick="stop()">⏹</button>
+    <button onclick="next()">➡</button>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+
+<script>
+const audioList = [
+    "audio_0.mp3",
+    "audio_1.mp3",
+    "audio_2.mp3",
+    "audio_3.mp3",
+    "audio_4.mp3",
+    "audio_5.mp3",
+    "audio_6.mp3",
+    "audio_7.mp3",
+    "audio_8.mp3"
+];
+
+let audio = new Audio();
+
+const flip = new St.PageFlip(document.getElementById("book"), {
+    width: 460,
+    height: 650,
+    showCover: true,
+    usePortrait: false,
+    flippingTime: 1200
+});
+
+flip.loadFromHTML(document.querySelectorAll(".page"));
+
+function stop() {
+    audio.pause();
+    audio.currentTime = 0;
+}
+
+function playOne(i, callback) {
+    if (!audioList[i]) return;
+
+    stop();
+    audio = new Audio(audioList[i]);
+
+    audio.onended = function() {
+        if (callback) callback();
+    };
+
+    audio.play();
+}
+
+/* 🔥 ĐỌC CẢ 2 TRANG */
+function playSpread() {
+    let current = flip.getCurrentPageIndex();
+
+    if (current === 0) {
+        playOne(0);
+        return;
+    }
+
+    let left = current % 2 === 0 ? current - 1 : current;
+    let right = left + 1;
+
+    playOne(left, function() {
+        setTimeout(() => {
+            playOne(right);
+        }, 400);
+    });
+}
+
+function play() {
+    playSpread();
+}
+
+function next() {
+    flip.flipNext();
+}
+
+function prev() {
+    flip.flipPrev();
+}
+
+/* 🔥 TỰ ĐỌC KHI LẬT */
+flip.on("flip", function() {
+    setTimeout(() => {
+        playSpread();
+    }, 400);
+});
+
+window.onload = function() {
+    playOne(0);
+};
+</script>
+
+</body>
+</html>
